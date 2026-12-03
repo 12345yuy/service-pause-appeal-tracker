@@ -1,0 +1,18 @@
+# Example records for service-pause-appeal-tracker (shape documentation).
+# The CLI reads a JSON list (see README Usage); this file shows the
+# same records in YAML form. NEVER commit a real records file: all
+# values below are placeholders. Do not put real service account names,
+# host names, credentials, or internal addresses in any committed file.
+#
+# Each record: service, paused_at, appeal_at, expected_lift_at,
+# lifted_at (all ISO-8601, optional except paused_at), deferred_actions
+# (list of action names to retry after the lift is recorded).
+records:
+  - service: example-cloud
+    paused_at: "2026-12-02T10:00:00+00:00"
+    appeal_at: "2026-12-02T12:00:00+00:00"
+    expected_lift_at: "2026-12-03T10:00:00+00:00"
+    lifted_at: null
+    deferred_actions:
+      - retry-deferred-job
+      - re-run-health-check
